@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+/* In Tailwind v4, we define custom fonts and theme variables 
+  directly in the CSS using the @theme block 
+*/
+@theme {
+  /* Map the Next.js font variables to Tailwind utilities */
+  --font-sans: var(--font-dm-sans);
+  --font-serif: var(--font-playfair);
+
+  /* We can extend animations here if needed */
+  --animate-fade-in-up: fadeInUp 0.5s ease-out forwards;
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Utility Classes */
+@layer utilities {
+  .glass-panel {
+    @apply bg-white/70 backdrop-blur-xl border border-white/50;
+  }
+  
+  .admin-sidebar {
+    @apply bg-emerald-900 text-white;
+  }
+}
+
+/* Base Styles */
+body {
+  background-color: #FDFBF7; /* Warm cream background */
+  color: #1C1917; /* Stone-900 text */
+}
